@@ -71,6 +71,13 @@ Where `main` here differs from upstream:
 - **Build and CI:** builds with `-O2` under `-Werror`, and with clang; CI runs on feature
   branches, and a fuzz crash fails it.
 
+### The VS Code extension
+
+The extension's fork, [robknopf/vscode-zenc](https://github.com/robknopf/vscode-zenc), adds
+a **Zen C: Restart Language Server** command (to pick up a rebuilt `zc` without reloading
+the window) and bundles the extension into one file for packaging. Offered upstream as
+[zenc-lang/vscode-zenc#4](https://github.com/zenc-lang/vscode-zenc/pull/4).
+
 ### The hot reload branch
 
 The [`feat/reload-harness`](https://github.com/robknopf/zenc/tree/feat/reload-harness)
