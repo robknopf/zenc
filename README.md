@@ -28,6 +28,7 @@
 
 <div align="center">
   <p>
+    <b><a href="#about-this-fork">About this fork</a></b> •
     <b><a href="#overview">Overview</a></b> •
     <b><a href="#community">Community</a></b> •
     <b><a href="#quick-start">Quick Start</a></b> •
@@ -37,6 +38,50 @@
     <b><a href="#tooling">Toolchain</a></b>
   </p>
 </div>
+
+---
+
+## About this fork
+
+This is [robknopf/zenc](https://github.com/robknopf/zenc), a fork of
+[zenc-lang/zenc](https://github.com/zenc-lang/zenc). It tracks upstream's `main` and adds
+fixes and features of its own, most of them offered upstream as pull requests. The rest of
+this README is upstream's.
+
+Where `main` here differs from upstream:
+
+- **Language:** `@cfg` on an import, and on globals, `def`s, `raw` blocks and includes. A
+  `def` has its value's type, not only for integers. Function pointers work in more places:
+  in a global, an array of them, a cast to one, and one returning another. A trait object
+  can be made from a field or an element. `@packed` and `@align` lay structs out correctly
+  under tcc.
+- **C interop:** zc knows the names a program's C headers declare, and an undefined C name
+  is an error, not a warning. `include "x.h"` and `//> include:` are relative to the module,
+  and directories with spaces work. `-I` reaches the C compiler as an include path. An
+  imported file's build directives apply.
+- **Errors and warnings:** a shadowing warning points at the declaration it shadows, as a
+  related location, and only once for a parameter. The LSP no longer warns about shadowing
+  globals of other files. An imported file's path is shown as the root file's is, with `/`
+  on Windows too. Imports nested too deeply give a clear error, and an enum variant with
+  too few arguments is an error instead of a crash. zc stops after an error found while
+  generating C.
+- **Compile time:** name indexes for symbols, types, enums, templates and modules, and
+  linear struct ordering and checks, so compile time no longer grows quadratically with the
+  program's size.
+- **Build and CI:** builds with `-O2` under `-Werror`, and with clang; CI runs on feature
+  branches, and a fuzz crash fails it.
+
+### The hot reload branch
+
+The [`feat/reload-harness`](https://github.com/robknopf/zenc/tree/feat/reload-harness)
+branch adds a hot-reload harness: `std/reload.zc`'s `Reloader` recompiles a Zen C module
+with zc's own vendored tcc when its source changes and swaps it into the running program,
+keeping its state. It brings the changes that go with it: `zc transpile --reload` (a
+description of the module's types, globals, functions and lambdas for the reload to use),
+the Reloader's own loader on x86-64 Linux and Windows, debugger support, `build.bat`
+building tcc, and its tests in CI. See its
+[HOT_RELOAD.md](https://github.com/robknopf/zenc/blob/feat/reload-harness/HOT_RELOAD.md)
+for what it does, how, and its limits.
 
 ---
 
