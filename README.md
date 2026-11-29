@@ -43,8 +43,9 @@
 
 ## About this fork
 
-This is [robknopf/zenc](https://github.com/robknopf/zenc), a fork of
-[zenc-lang/zenc](https://github.com/zenc-lang/zenc). It tracks upstream's `main` and adds
+This is [robknopf/zenc](https://github.com/robknopf/zenc), a fork of Zen C, now at
+[Zuhaitz-dev/zenc-lang](https://github.com/Zuhaitz-dev/zenc-lang) (formerly
+`zenc-lang/zenc`). It tracks upstream's `main` and adds
 fixes and features of its own, most of them offered upstream as pull requests. The rest of
 this README is upstream's.
 
