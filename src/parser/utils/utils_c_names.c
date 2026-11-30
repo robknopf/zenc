@@ -751,10 +751,10 @@ static char *c_read_file(const char *path)
 // ---- The cache ----------------------------------------------------------------------------
 //
 // Preprocessing the headers costs tens of milliseconds a transpile (about 24 ms for a
-// program that includes libwgf), which a reload would pay on every save. So the names are
-// kept in $XDG_CACHE_HOME/zenc/c-names (or ~/.cache/zenc/c-names), one file per
-// translation unit and preprocessor command, and used while every file the preprocessor
-// read (its line markers say which) has the same modification time and size.
+// program that includes a large library's headers), which a reload would pay on every
+// save. So the names are kept in $XDG_CACHE_HOME/zenc/c-names (or ~/.cache/zenc/c-names),
+// one file per translation unit and preprocessor command, and used while every file the
+// preprocessor read (its line markers say which) has the same modification time and size.
 
 static unsigned long long c_hash64(unsigned long long h, const char *s)
 {

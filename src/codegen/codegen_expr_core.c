@@ -173,7 +173,7 @@ static int is_instance_enum_variant(ParserContext *ctx, const char *name)
 
 // Emit variable reference expression
 // A name in capitals, digits and underscores, with at least one letter: how C writes its
-// constants and macros (WGF_KEY_SPACE, BUFSIZ).
+// constants and macros (EOF, BUFSIZ).
 static int name_is_constant_like(const char *name)
 {
     int letter = 0;
