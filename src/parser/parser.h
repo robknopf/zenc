@@ -36,6 +36,11 @@ typedef enum
     PREC_AND,        ///< Logical AND.
     PREC_EQUALITY,   ///< Equality operators.
     PREC_COMPARISON, ///< Comparison operators.
+    PREC_BIT_OR,     ///< Bitwise OR. Above the comparisons, unlike in C: `a & b == c` is
+                     ///< `(a & b) == c`.
+    PREC_BIT_XOR,    ///< Bitwise XOR.
+    PREC_BIT_AND,    ///< Bitwise AND.
+    PREC_SHIFT,      ///< Shifts.
     PREC_TERM,       ///< Addition and subtraction.
     PREC_FACTOR,     ///< Multiplication and division.
     PREC_POWER,      ///< Exponentiation (**).

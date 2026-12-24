@@ -32,3 +32,26 @@ test "precedence_bitwise_vs_comparison" {
     let x = 5 & 3 == 1;
     expect_eq(x, true, "5 & 3 == 1 should be true ((5&3)==1)");
 }
+
+test "precedence_shift_below_add" {
+    expect_eq(1 << 2 + 3, 32, "1 << 2 + 3 should be 1 << (2 + 3)");
+    expect_eq(256 >> 9 - 1, 1, "256 >> 9 - 1 should be 256 >> (9 - 1)");
+}
+
+test "precedence_bitwise_as_in_c" {
+    let s = 1;
+    let e = 3;
+    expect_eq(s | (e & 1) << 7, 129, "<< binds tighter than |");
+    expect_eq(4 | 3 & 1, 5, "& binds tighter than |");
+    expect_eq(6 ^ 3 & 1, 7, "& binds tighter than ^");
+    expect_eq(1 | 3 ^ 1, 3, "^ binds tighter than |");
+    expect_eq(7 & 1 << 1, 2, "<< binds tighter than &");
+    expect_eq(7 & 3 + 1, 4, "+ binds tighter than &");
+}
+
+test "precedence_bitwise_above_comparison" {
+    let flags = 6;
+    expect_eq(flags & 2 == 2, true, "& binds tighter than ==");
+    expect_eq(flags | 1 == 7, true, "| binds tighter than ==");
+    expect_eq(1 << 2 < 5, true, "<< binds tighter than <");
+}
