@@ -131,7 +131,7 @@ static void report_call_of_value(TypeChecker *tc, ASTNode *callee)
 static void check_format_string(TypeChecker *tc, ASTNode *call)
 {
     Token t = call->token;
-    if (tc_file_in_std(tc, t.file))
+    if (tc->rechecking || tc_file_in_std(tc, t.file))
     {
         return;
     }

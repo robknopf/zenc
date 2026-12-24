@@ -580,7 +580,7 @@ int is_expression_invariant(TypeChecker *tc, ASTNode *node, int *val)
 
 void tc_warning(TypeChecker *tc, Token t, const char *msg)
 {
-    if (tc_in_std(tc, t))
+    if (tc->rechecking || tc_in_std(tc, t))
     {
         return;
     }

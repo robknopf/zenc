@@ -1,0 +1,33 @@
+   Compiling tests/compiler/diagnostics_output/warnings_in_loop_once.zc...
+warning: Implicit narrowing conversion from 'i32' (32-bit) to 'u8' (8-bit)
+  --> tests/compiler/diagnostics_output/warnings_in_loop_once.zc:8:15
+   |
+8  |         key = n;
+   |               ^ here
+   |
+warning: Implicit conversion from 'i32' to 'f32' rounds values above 2^24
+  --> tests/compiler/diagnostics_output/warnings_in_loop_once.zc:9:13
+   |
+9  |         let single: f32 = n;
+   |             ^ here
+   |
+warning: Float division by zero: the result is infinity or NaN
+  --> tests/compiler/diagnostics_output/warnings_in_loop_once.zc:10:30
+   |
+10 |         let infinite = 1.0 / 0.0;
+   |                              ^ here
+   |
+warning: Format argument 2: expected 'string', got 'i32'
+  --> tests/compiler/diagnostics_output/warnings_in_loop_once.zc:11:9
+   |
+11 |         printf("%s %g %g %d\n", n, (double)single, infinite, key);
+   |         ^ here
+   |
+   = note: Mismatched format specifier may cause undefined behavior
+warning: Implicit narrowing conversion from 'i32' (32-bit) to 'u8' (8-bit)
+  --> tests/compiler/diagnostics_output/warnings_in_loop_once.zc:16:21
+   |
+16 |             key = i + j;
+   |                     ^ here
+   |
+[exit 0]

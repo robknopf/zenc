@@ -1,0 +1,19 @@
+// ARGS: check
+// The body of a loop is checked twice, for the moves of one iteration that the next one sees:
+// its warnings are reported once.
+fn main() {
+    let n = 300;
+    let key: u8 = 0;
+    while n > 0 {
+        key = n;
+        let single: f32 = n;
+        let infinite = 1.0 / 0.0;
+        printf("%s %g %g %d\n", n, (double)single, infinite, key);
+        n = n - 100;
+    }
+    for i in 0..2 {
+        for j in 0..2 {
+            key = i + j;
+        }
+    }
+}
