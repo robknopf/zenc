@@ -43,8 +43,9 @@ void audit_section_5(ParserContext *ctx, Scope *scope, const char *name, const c
     {
         // Only shadowing is reported, once: when a symbol of this name in the scopes around this
         // one is one this file sees. A module does not see the program that imports it: a name in
-        // it hides none of the program's.
-        if (!ctx->silent_warnings && hides_a_visible_symbol(ctx, scope, name, tok))
+        // it hides none of the program's. Nothing can read `_`, so it hides nothing.
+        if (strcmp(name, "_") != 0 && !ctx->silent_warnings &&
+            hides_a_visible_symbol(ctx, scope, name, tok))
         {
             warn_shadowing(tok, name);
         }

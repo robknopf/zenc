@@ -1,0 +1,14 @@
+// ARGS: check
+// Nothing can read `_`, so one inside another hides nothing. A name still warns.
+fn main() {
+    for _ in 0..2 {
+        for _ in 0..2 {
+            let _ = 1;
+        }
+    }
+    for i in 0..2 {
+        for i in 0..2 {
+            printf("%d\n", i);
+        }
+    }
+}

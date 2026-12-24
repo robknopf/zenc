@@ -1,0 +1,9 @@
+   Compiling tests/compiler/diagnostics_output/underscore_shadows_nothing.zc...
+warning: Variable 'i' shadows a previous declaration
+  --> tests/compiler/diagnostics_output/underscore_shadows_nothing.zc:10:13
+   |
+10 |         for i in 0..2 {
+   |             ^ here
+   |
+   = note: This can lead to confusion
+[exit 0]
