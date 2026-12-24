@@ -839,6 +839,12 @@ Type *resolve_alias(Type *t)
     return t;
 }
 
+int type_is_known(Type *t)
+{
+    t = resolve_alias(t);
+    return t && t->kind != TYPE_UNKNOWN;
+}
+
 Type *type_seen_from(Type *t, const char *file)
 {
     while (t && t->kind == TYPE_ALIAS && t->inner)

@@ -1004,6 +1004,12 @@ int is_untyped_constant(struct ASTNode *node, Type *target);
  * two integers. An `f32` with a constant without a suffix on its right (`x * 0.5`) is an `f32`.
  */
 Type *arithmetic_operation_type(struct ASTNode *left, struct ASTNode *right);
+/**
+ * @brief Whether the type `t` of an expression is known: not NULL nor TYPE_UNKNOWN. A check that
+ *        asks what kind of type a value has skips one that is not: it comes from C, or its
+ *        expression already gave an error.
+ */
+int type_is_known(Type *t);
 int is_signed_type(Type *t);
 int is_boolean_type(Type *t);
 int is_float_type(Type *t);

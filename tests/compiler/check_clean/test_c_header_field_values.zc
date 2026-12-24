@@ -1,0 +1,52 @@
+// zc does not know the types of the fields of a struct that a C header declares. An operator,
+// a condition, an index and an increment take such a value, as C does: `zc check` rejected
+// them ("Ternary condition must be truthy") and `zc run` warned.
+import "tests/compiler/check_clean/test_c_header_field_values.h"
+
+fn count_down(w: CWorld*) -> int {
+    let passes = 0;
+    while w.players.count {
+        w.players.count--;
+        passes++;
+    }
+    for w.players.count = 2; w.players.count; w.players.count -= 1 {
+        passes++;
+    }
+    return passes;
+}
+
+test "fields of a struct of a C header as operands" {
+    let w = CWorld { room: 0, speed: 1.5 };
+    let size = w.room ? w.room : 64;
+    assert(size == 64, "condition of a ternary");
+
+    w.players.count = 2;
+    w.players.at[1] = 7;
+    w.players.count--;
+    let last = w.players.at[w.players.count];
+    assert(last == 7, "index and decrement");
+
+    let left = 8 << w.players.count / 1;
+    let right = w.players.count << 3;
+    assert(left == 16, "right operand of a shift");
+    assert(right == 8, "left operand of a shift");
+
+    let negated = -w.players.count;
+    let inverted = ~w.players.count;
+    assert(negated == -1, "negation");
+    assert(inverted == -2, "bitwise not");
+
+    let halved = w.speed / 2;
+    assert(halved == 0.75, "a float field keeps its type");
+
+    let taken = 0;
+    if w.players.count {
+        taken = 1;
+    }
+    assert(taken == 1, "condition of an if");
+    assert(w.players.count, "condition of an assert");
+
+    w.players.count = 3;
+    assert(count_down(&w) == 5, "conditions of loops");
+    printf("%d %.1f\n", w.room, w.speed);
+}
